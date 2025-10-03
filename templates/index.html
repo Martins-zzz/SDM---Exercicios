@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <title>Frontend Local com Fetch</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+
+    <body>
+        <h1>Frontend Local com Fetch Arthur Martins Amaral</h1>
+        <section>
+            <h2>Teste GET</h2>
+                <input type="text" id="msgGet" placeholder="Insira a Mensagem" required>
+
+                <select id="charGet" required>
+                    <option value="default">--</option>
+                    <option value="dragon">dragon</option>
+                    <option value="tux">tux</option>
+                    <option value="cow">cow</option>
+                    <option value="ghostbusters">ghostbusters</option>
+                    <option value="stegosaurus">stegosaurus</option>
+                </select>
+                
+                <input class="btn" type="button" id="btnGet" value = "EnviarGet">
+                <input class="btn" type="button" id="btnPost" value = "EnviarPost">
+                
+                <pre id="resultado"></pre>
+        </section>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    </body>
+</html>
