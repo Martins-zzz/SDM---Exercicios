@@ -43,6 +43,29 @@ async function onclickPost() {
     
     return r.json();
 }
+// Historico
+
+async function onclickHistory() {
+    const url = `${BASE_URL}/api/history`;
+    const r = await fetch(url);
+    if(!r.ok) throw new Error(r.status);
+    return r.json();
+}
+
+
+function render(list,items){
+    list.innerHTML="";
+    
+    if(!items?.length) return list.innerHTML="<li>(vazio)</li>"; // caso o histórico não possua itens imprime (vazio)
+
+    // para cada item do histórico cria um elemento li e adiciona ao ul
+    items.forEach(it=>{
+        const li=document.createElement("li");
+        li.textContent=`${it.when} - ${it.char}: ${it.msg} Metodo: [${it.method}]`;
+        list.appendChild(li);
+    });
+}
+
 
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btnGet').addEventListener('click', function() {
@@ -51,4 +74,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btnPost').addEventListener('click', function() {
         onclickPost();
     });
+    document.getElementById('btnHistorico').addEventListener('click', async function() {
+        render(document.getElementById("historyList"), await onclickHistory());
+    });
+    
 });
